@@ -1,0 +1,38 @@
+{
+  "frame_id": "B1",
+  "generated_by": "illustrative-example",
+  "verdict": "survived",
+  "why_not_solved_already": "overlooked_niche",
+  "kill_conditions": [
+    "If reading from the primary database fails to cut duplicate /verify calls by at least half, B1 fails."
+  ],
+  "disconfirming_evidence": [
+    {
+      "claim": "Replica lag explains immediate retries (E-002), not the security approval wait in E-004.",
+      "source_ref": "call://onboarding-note-19",
+      "strength": "moderate",
+      "impact": "Narrows scope to the verification confirmation path."
+    }
+  ],
+  "explained_ids": [
+    "E-001",
+    "E-002",
+    "E-003"
+  ],
+  "contradicted_ids": [],
+  "unexplained_ids": [
+    "E-004",
+    "E-005"
+  ],
+  "residual_anomalies": [
+    {
+      "evidence_id": "E-004",
+      "note": "Pre-submission IT approval delay is unaffected by read-after-write consistency."
+    },
+    {
+      "evidence_id": "E-005",
+      "note": "Telemetry gap prevents confirming the exact ticket share caused by lag vs. IT waits."
+    }
+  ],
+  "blocked_unknowns": []
+}

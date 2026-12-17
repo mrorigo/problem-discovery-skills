@@ -1,0 +1,33 @@
+{
+  "frame_id": "H1",
+  "generated_by": "illustrative-example",
+  "verdict": "survived",
+  "why_not_solved_already": "incumbent_incentive_misalignment",
+  "kill_conditions": [
+    "If observed quarterly bookkeeping runs spend >50% of time fixing OCR typos rather than chasing/matching/renaming, refute H1."
+  ],
+  "disconfirming_evidence": [
+    {
+      "claim": "Sample size is small (3 behavioral records) and lacks a direct side-by-side timing of OCR fixes vs. FX matching.",
+      "source_ref": "examples/greenfield-local-receipts/02-evidence.jsonl",
+      "strength": "weak",
+      "impact": "Requires Stage 5 concierge timing probe before committing to build."
+    }
+  ],
+  "explained_ids": [
+    "E-001",
+    "E-002",
+    "E-003"
+  ],
+  "contradicted_ids": [],
+  "unexplained_ids": [
+    "E-004"
+  ],
+  "residual_anomalies": [
+    {
+      "evidence_id": "E-004",
+      "note": "Digital capture growth increases volume of unorganized files, indirectly amplifying H1 rather than contradicting it."
+    }
+  ],
+  "blocked_unknowns": []
+}

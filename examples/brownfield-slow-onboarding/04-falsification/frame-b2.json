@@ -1,0 +1,47 @@
+{
+  "frame_id": "B2",
+  "generated_by": "illustrative-example",
+  "verdict": "refuted",
+  "why_not_solved_already": "not_applicable_refuted",
+  "kill_conditions": [
+    "If majority of duplicate verify failures occur after a valid HTTP 200 URL was already submitted, B2 cannot be the dominant cause."
+  ],
+  "disconfirming_evidence": [
+    {
+      "claim": "61% of duplicate /verify POSTs occur within 90s of an already-logged HTTP 200 webhook probe.",
+      "source_ref": "logs://verify-worker?window=2026-11-15..2026-12-08",
+      "strength": "strong",
+      "impact": "Refutes B2 as the primary driver of the duplicate-verify retry tickets (though IT wait remains a minor separate issue)."
+    }
+  ],
+  "explained_ids": [
+    "E-004"
+  ],
+  "contradicted_ids": [
+    "E-002"
+  ],
+  "unexplained_ids": [
+    "E-001",
+    "E-003",
+    "E-005"
+  ],
+  "residual_anomalies": [
+    {
+      "evidence_id": "E-002",
+      "note": "Contradicts B2 as primary cause since HTTP 200 already happened."
+    },
+    {
+      "evidence_id": "E-001",
+      "note": "User clicked Verify after entering a working URL."
+    },
+    {
+      "evidence_id": "E-003",
+      "note": "Backend sleep(45) workaround exists because of replica lag."
+    },
+    {
+      "evidence_id": "E-005",
+      "note": "Missing telemetry affects all frames."
+    }
+  ],
+  "blocked_unknowns": []
+}

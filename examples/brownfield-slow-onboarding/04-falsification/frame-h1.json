@@ -1,0 +1,38 @@
+{
+  "frame_id": "H1",
+  "generated_by": "illustrative-example",
+  "verdict": "survived",
+  "why_not_solved_already": "overlooked_niche",
+  "kill_conditions": [
+    "If read-primary status checks still yield 'Pending' for >5% of HTTP 200 webhooks, H1 is refuted."
+  ],
+  "disconfirming_evidence": [
+    {
+      "claim": "At least one enterprise call (E-004) reports waiting on internal IT subdomain provisioning rather than replica lag.",
+      "source_ref": "call://onboarding-note-19",
+      "strength": "moderate",
+      "impact": "Bounds H1 to immediate post-URL-entry retry/Pending failures rather than all trial stalls."
+    }
+  ],
+  "explained_ids": [
+    "E-001",
+    "E-002",
+    "E-003"
+  ],
+  "contradicted_ids": [],
+  "unexplained_ids": [
+    "E-004",
+    "E-005"
+  ],
+  "residual_anomalies": [
+    {
+      "evidence_id": "E-004",
+      "note": "Enterprise IT approval wait is a separate pre-URL-entry blocker outside H1."
+    },
+    {
+      "evidence_id": "E-005",
+      "note": "Lack of telemetry prevents measuring exact split between replica lag and DNS/IT waits."
+    }
+  ],
+  "blocked_unknowns": []
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BlindFramesOutput",
+  "description": "3-5 mutually incompatible causal frames produced strictly from 02-evidence.jsonl",
+  "type": "object",
+  "required": ["frames"],
+  "additionalProperties": false,
+  "properties": {
+    "generated_by": { "type": "string" },
+    "frames": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "causal_mechanism",
+          "mechanism_type",
+          "inverts_obvious",
+          "affected_stakeholders",
+          "who_benefits_if_true",
+          "who_loses_if_true",
+          "predictions",
+          "explained_ids",
+          "contradicted_ids",
+          "unexplained_ids"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^B[0-9]+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "causal_mechanism": { "type": "string", "minLength": 1 },
+          "mechanism_type": {
+            "type": "string",
+            "enum": [
+              "incentive_misalignment",
+              "missing_feedback_loop",
+              "information_asymmetry",
+              "physical_or_compute_bottleneck",
+              "coordination_cost",
+              "regulatory_or_policy_constraint",
+              "inverted_cause_inhibition",
+              "excess_rather_than_scarcity",
+              "workflow_mismatch",
+              "measurement_artifact",
+              "other"
+            ]
+          },
+          "inverts_obvious": { "type": "boolean" },
+          "affected_stakeholders": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "who_benefits_if_true": { "type": "string", "minLength": 1 },
+          "who_loses_if_true": { "type": "string", "minLength": 1 },
+          "predictions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "explained_ids": { "type": "array", "items": { "type": "string", "pattern": "^E-[0-9]{3,}$" } },
+          "contradicted_ids": { "type": "array", "items": { "type": "string", "pattern": "^E-[0-9]{3,}$" } },
+          "unexplained_ids": { "type": "array", "items": { "type": "string", "pattern": "^E-[0-9]{3,}$" } }
+        }
+      }
+    }
+  }
+}

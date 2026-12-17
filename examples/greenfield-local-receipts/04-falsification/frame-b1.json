@@ -1,0 +1,33 @@
+{
+  "frame_id": "B1",
+  "generated_by": "illustrative-example",
+  "verdict": "survived",
+  "why_not_solved_already": "overlooked_niche",
+  "kill_conditions": [
+    "If paid SaaS incumbents release zero-effort bank-CSV + FX PDF renaming inside existing plans with no surcharge, differentiation shrinks."
+  ],
+  "disconfirming_evidence": [
+    {
+      "claim": "Only one forum thread quantifies the 1,200 SEK/hr accountant surcharge; broader base rate across solo traders is unmeasured.",
+      "source_ref": "https://example.org/forum/bokforing-thread-812",
+      "strength": "weak",
+      "impact": "Willingness to pay must be tested manually via Stage 5 probe."
+    }
+  ],
+  "explained_ids": [
+    "E-001",
+    "E-002",
+    "E-003"
+  ],
+  "contradicted_ids": [],
+  "unexplained_ids": [
+    "E-004"
+  ],
+  "residual_anomalies": [
+    {
+      "evidence_id": "E-004",
+      "note": "Regulatory shift increases digital receipt count but does not directly prove handoff format is the sole bottleneck."
+    }
+  ],
+  "blocked_unknowns": []
+}

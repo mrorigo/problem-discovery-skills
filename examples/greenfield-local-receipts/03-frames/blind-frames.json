@@ -1,0 +1,82 @@
+{
+  "generated_by": "illustrative-example",
+  "frames": [
+    {
+      "id": "B1",
+      "title": "Handoff formatting & FX matching friction, not OCR error",
+      "causal_mechanism": "External bookkeepers shift preparation labor onto solo operators via filename conventions and surcharges, forcing manual Dropbox renaming even for paid SaaS users.",
+      "mechanism_type": "coordination_cost",
+      "inverts_obvious": true,
+      "affected_stakeholders": [
+        "sole_trader",
+        "consultant",
+        "accountant"
+      ],
+      "who_benefits_if_true": "Solo operators and external bookkeepers cutting prep hours",
+      "who_loses_if_true": "Bookkeeping practices billing hourly cleanup surcharges",
+      "predictions": [
+        "Users report spending more time chasing/matching/renaming than fixing OCR typos."
+      ],
+      "explained_ids": [
+        "E-001",
+        "E-002",
+        "E-003"
+      ],
+      "contradicted_ids": [],
+      "unexplained_ids": [
+        "E-004"
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "Too many digital capture channels, not scarce capture tools",
+      "causal_mechanism": "Relaxed paper-retention rules multiply fragmented channels (email PDFs, camera photos, app portals), creating a chasing/assembly bottleneck rather than a scanning problem.",
+      "mechanism_type": "excess_rather_than_scarcity",
+      "inverts_obvious": true,
+      "affected_stakeholders": [
+        "agency_owner",
+        "accountant",
+        "sole_trader"
+      ],
+      "who_benefits_if_true": "Small agencies eliminating part-time admin chasing",
+      "who_loses_if_true": "Vendors selling single-channel mobile scanner apps",
+      "predictions": [
+        "Missing email receipts exceed blurry photo receipts in quarterly reconciliations."
+      ],
+      "explained_ids": [
+        "E-003",
+        "E-004",
+        "E-002"
+      ],
+      "contradicted_ids": [],
+      "unexplained_ids": [
+        "E-001"
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "Accountants' hourly surcharge removes incentive for incumbents to optimize handoffs",
+      "causal_mechanism": "Because messy ZIP folders generate billable cleanup fees (E-001), external bookkeepers have weak incentive to simplify naming/matching templates for small clients.",
+      "mechanism_type": "incentive_misalignment",
+      "inverts_obvious": false,
+      "affected_stakeholders": [
+        "accountant",
+        "sole_trader"
+      ],
+      "who_benefits_if_true": "Solo traders avoiding cleanup fees",
+      "who_loses_if_true": "Accountants capturing ad-hoc remediation revenue",
+      "predictions": [
+        "Fixed-fee bookkeepers provide stricter templates and automation than hourly bookkeepers."
+      ],
+      "explained_ids": [
+        "E-001"
+      ],
+      "contradicted_ids": [],
+      "unexplained_ids": [
+        "E-002",
+        "E-003",
+        "E-004"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Source profile preset: from-scratch ideation-to-product
+profile = "greenfield-market"
+preferred_tags = [
+  "external_issue",
+  "job_posting",
+  "regulatory_or_pricing_shift",
+  "billing_or_ops_cost",
+  "user_quote",
+  "web_secondary",
+]
+require_cost_signal_on_web_secondary = true

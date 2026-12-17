@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "problem-discovery-skills"
+version = "0.1.0"
+description = "Hybrid Agent Skills + process-isolated subprocess runner for anti-fixation problem finding across brownfield products and greenfield ideation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+discover = "discover.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["discover*"]

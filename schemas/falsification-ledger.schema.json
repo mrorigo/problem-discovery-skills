@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FalsificationLedger",
+  "description": "Isolated falsification ledger for exactly one candidate frame (H* or B*).",
+  "type": "object",
+  "required": [
+    "frame_id",
+    "verdict",
+    "why_not_solved_already",
+    "kill_conditions",
+    "disconfirming_evidence",
+    "explained_ids",
+    "contradicted_ids",
+    "unexplained_ids",
+    "residual_anomalies",
+    "blocked_unknowns"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "frame_id": { "type": "string", "pattern": "^[HB][0-9]+$" },
+    "generated_by": { "type": "string" },
+    "verdict": { "type": "string", "enum": ["survived", "refuted", "blocked_by_unknown"] },
+    "why_not_solved_already": {
+      "type": "string",
+      "enum": [
+        "constraint_recently_shifted",
+        "incumbent_incentive_misalignment",
+        "overlooked_niche",
+        "unidentified_hard_blocker",
+        "not_applicable_refuted"
+      ]
+    },
+    "kill_conditions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "disconfirming_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "source_ref", "strength", "impact"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": { "type": "string", "minLength": 1 },
+          "source_ref": { "type": "string", "minLength": 1 },
+          "strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+          "impact": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "explained_ids": { "type": "array", "items": { "type": "string", "pattern": "^E-[0-9]{3,}$" } },
+    "contradicted_ids": { "type": "array", "items": { "type": "string", "pattern": "^E-[0-9]{3,}$" } },
+    "unexplained_ids": { "type": "array", "items": { "type": "string", "pattern": "^E-[0-9]{3,}$" } },
+    "residual_anomalies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "evidence_id": { "type": "string", "pattern": "^E-[0-9]{3,}$" },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "blocked_unknowns": { "type": "array", "items": { "type": "string" } }
+  }
+}

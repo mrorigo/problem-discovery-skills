@@ -1,0 +1,41 @@
+# Copy to .discovery/config.toml to customize CLI backends and cross-model routing.
+# Flags reflect late-2026 CLI conventions; adjust argv if your installed harness version differs.
+
+default_backend = "mock"            # Change to: claude | codex | opencode | pi
+default_profile = "brownfield-product"
+default_tier = 2
+timeout_seconds = 300
+
+# Cross-model falsification example:
+# Authoring session in Claude Code, blind framing in Codex, falsification in Pi.
+[roles.cartographer]
+backend = "mock"
+model = ""
+extra_args = []
+
+[roles.blind-framer]
+backend = "mock"
+model = ""
+extra_args = []
+
+[roles.falsifier]
+backend = "mock"
+model = ""
+extra_args = []
+
+[backends.claude]
+bin = "claude"
+use_bare = false  # true skips CLAUDE.md/hooks/MCP, but requires ANTHROPIC_API_KEY (not OAuth)
+argv = ["{bin}", "-p", "--output-format", "text", "--permission-mode", "dontAsk", "{model_flag}", "{extra_args}"]
+
+[backends.codex]
+bin = "codex"
+argv = ["{bin}", "exec", "--sandbox", "read-only", "{model_flag}", "{extra_args}", "-"]
+
+[backends.opencode]
+bin = "opencode"
+argv = ["{bin}", "run", "{model_flag}", "{extra_args}"]
+
+[backends.pi]
+bin = "pi"
+argv = ["{bin}", "--mode", "json", "-p", "--no-session", "{model_flag}", "{extra_args}"]

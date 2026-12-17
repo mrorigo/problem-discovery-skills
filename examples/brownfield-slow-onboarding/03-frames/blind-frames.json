@@ -1,0 +1,84 @@
+{
+  "generated_by": "illustrative-example",
+  "frames": [
+    {
+      "id": "B1",
+      "title": "Read-replica staleness creates false Pending state (broken feedback loop, not bad docs)",
+      "causal_mechanism": "The wizard polls a lagged read replica after the write primary already recorded success, inducing retries, tickets, and the 45s sleep workaround in activate.py.",
+      "mechanism_type": "missing_feedback_loop",
+      "inverts_obvious": true,
+      "affected_stakeholders": [
+        "admin",
+        "maintainer"
+      ],
+      "who_benefits_if_true": "Admins and support staff eliminating spurious retries",
+      "who_loses_if_true": "Backend owners keeping read-replica routing defaults",
+      "predictions": [
+        "Routing status GET for active verification sessions to the write primary drops duplicate /verify calls sharply."
+      ],
+      "explained_ids": [
+        "E-001",
+        "E-002",
+        "E-003"
+      ],
+      "contradicted_ids": [],
+      "unexplained_ids": [
+        "E-004",
+        "E-005"
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "Excess synchronous verification steps block teams waiting on security approvals",
+      "causal_mechanism": "Requiring a live public webhook before workspace access forces external IT/security sign-off upfront rather than letting teams evaluate safely first.",
+      "mechanism_type": "excess_rather_than_scarcity",
+      "inverts_obvious": true,
+      "affected_stakeholders": [
+        "admin",
+        "security_reviewer"
+      ],
+      "who_benefits_if_true": "Trial teams blocked by IT approvals",
+      "who_loses_if_true": "Teams assuming every trial workspace must prove outbound webhook delivery immediately",
+      "predictions": [
+        "Dropping the hard webhook gate eliminates stalls for accounts mentioning IT/security wait times."
+      ],
+      "explained_ids": [
+        "E-004"
+      ],
+      "contradicted_ids": [
+        "E-002"
+      ],
+      "unexplained_ids": [
+        "E-001",
+        "E-003",
+        "E-005"
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "Measurement blind spot hides two unrelated stall causes in one ticket bucket",
+      "causal_mechanism": "Because VerifyStep emits no stage-level telemetry, fast replica-lag retries and multi-day DNS/security waits collapse into the same 'activation stuck' queue.",
+      "mechanism_type": "measurement_artifact",
+      "inverts_obvious": false,
+      "affected_stakeholders": [
+        "maintainer",
+        "admin"
+      ],
+      "who_benefits_if_true": "Product/ops teams triaging real activation drop-offs",
+      "who_loses_if_true": "None directly; shifts effort away from docs rewrites",
+      "predictions": [
+        "Adding 2 telemetry timestamps splits tickets cleanly into <3-min lag spikes vs. multi-day external waits."
+      ],
+      "explained_ids": [
+        "E-005",
+        "E-001",
+        "E-004"
+      ],
+      "contradicted_ids": [],
+      "unexplained_ids": [
+        "E-002",
+        "E-003"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvidenceRecord",
+  "description": "Single unmerged raw observation line inside 02-evidence.jsonl",
+  "type": "object",
+  "required": ["id", "epistemic_tag", "source_ref", "raw_excerpt"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^E-[0-9]{3,}$" },
+    "epistemic_tag": {
+      "type": "string",
+      "enum": [
+        "observed_log",
+        "user_quote",
+        "code_workaround",
+        "billing_or_ops_cost",
+        "support_ticket",
+        "missing_instrumentation",
+        "external_issue",
+        "job_posting",
+        "regulatory_or_pricing_shift",
+        "web_secondary"
+      ]
+    },
+    "source_ref": { "type": "string", "minLength": 1 },
+    "source_date": { "type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}|unknown)$" },
+    "stakeholder_role": { "type": "string", "minLength": 1 },
+    "raw_excerpt": { "type": "string", "minLength": 1 },
+    "cost_signal": { "type": "string", "description": "Required for greenfield-market web_secondary records." },
+    "agent_note": { "type": "string", "description": "Strictly factual provenance note; no recommendations or themes." }
+  }
+}

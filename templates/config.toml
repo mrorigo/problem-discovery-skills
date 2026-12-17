@@ -1,0 +1,20 @@
+# Discovery runner configuration (cross-model routing & CLI flags)
+default_backend = "mock"
+default_profile = "brownfield-product"
+default_tier = 2
+timeout_seconds = 300
+
+[roles.cartographer]
+backend = ""
+model = ""
+extra_args = []
+
+[roles.blind-framer]
+backend = ""
+model = ""
+extra_args = []
+
+[roles.falsifier]
+backend = ""
+model = ""
+extra_args = []

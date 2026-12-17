@@ -1,0 +1,24 @@
+// Merge into your project's opencode.jsonc (verify exact schema keys against your installed OpenCode version).
+{
+  "agent": {
+    "evidence-cartographer": {
+      "description": "Read-only evidence cartographer blocked from human anchor and frame files",
+      "mode": "subagent",
+      "permission": {
+        "edit": "deny",
+        "skill": "deny",
+        "task": "deny",
+        "read": {
+          "*": "allow",
+          ".discovery/*/01-anchor.md": "deny",
+          ".discovery/*/03-frames/human-frames.md": "deny",
+          ".discovery/*/06-brief.md": "deny",
+          ".discovery/*/.state.json": "deny"
+        },
+        "bash": {
+          "*": "deny"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Source profile preset: existing product / app / internal system
+profile = "brownfield-product"
+preferred_tags = [
+  "observed_log",
+  "user_quote",
+  "code_workaround",
+  "billing_or_ops_cost",
+  "support_ticket",
+  "missing_instrumentation",
+]
+require_cost_signal_on_web_secondary = false
